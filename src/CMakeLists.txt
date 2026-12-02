@@ -259,7 +259,11 @@ install(
     DESTINATION ${KDE_INSTALL_INCLUDEDIR}/KPim6/KPIMTextEdit
     COMPONENT Devel
 )
-ecm_generate_qdoc(KPim6TextEdit kpimtextedit.qdocconf)
+ecm_generate_qdoc(KPim6TextEdit kpimtextedit.qdocconf
+    HEADERS
+        ${KPimTextEdit_includes}
+        kpimtextedit_qdocmoduleheader.h
+)
 
 ecm_add_installed_library_check(KPim6TextEdit
     PACKAGE_NAME "KPim6TextEdit"
