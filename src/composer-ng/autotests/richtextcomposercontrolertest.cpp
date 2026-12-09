@@ -215,8 +215,8 @@ void RichTextComposerControlerTest::shouldRemoveQuote_data()
     // Bug David, new line with quote
     QTest::newRow("removequotewithnewline") << u">foo\n>\n>bla\n>blo\n"_s << u"foo\n\nbla\nblo\n"_s;
 
-    QTest::newRow("removequote2") << u">foo\n\nbla\n>blo\nbli"_s << u"foo\n\nbla\nblo\nbli"_s;
-    QTest::newRow("removequote2withspace") << u"> foo\n\nbla\n> blo\nbli"_s << u"foo\n\nbla\nblo\nbli"_s;
+    QTest::newRow("removequote3") << u">foo\n\nbla\n>blo\nbli"_s << u"foo\n\nbla\nblo\nbli"_s;
+    QTest::newRow("removequote3withspace") << u"> foo\n\nbla\n> blo\nbli"_s << u"foo\n\nbla\nblo\nbli"_s;
 
     QTest::newRow("twoquotes") << u">>foo\n\nbla\n>blo\nbli"_s << u">foo\n\nbla\nblo\nbli"_s;
 
