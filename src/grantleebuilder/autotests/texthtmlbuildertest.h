@@ -91,4 +91,8 @@ private Q_SLOTS:
     void testFontFamilyQuoting();
     void testFontSpanReopenedAfterInterruption_data();
     void testFontSpanReopenedAfterInterruption();
+    void testHeavyFontWeightKeepsStrongOpen_data();
+    void testHeavyFontWeightKeepsStrongOpen();
+    void testTranslucentSpanColor_data();
+    void testTranslucentSpanColor();
 };

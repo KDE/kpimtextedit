@@ -374,7 +374,7 @@ void TextHTMLBuilder::endStrikeout()
 void TextHTMLBuilder::beginForeground(const QBrush &brush)
 {
     Q_D(TextHTMLBuilder);
-    d->mText.append(u"<span style=\"color:%1;\">"_s.arg(brush.color().name()));
+    d->mText.append(u"<span style=\"color:%1;\">"_s.arg(cssColor(brush.color())));
 }
 
 void TextHTMLBuilder::endForeground()
@@ -386,7 +386,7 @@ void TextHTMLBuilder::endForeground()
 void TextHTMLBuilder::beginBackground(const QBrush &brush)
 {
     Q_D(TextHTMLBuilder);
-    d->mText.append(u"<span style=\"background-color:%1;\">"_s.arg(brush.color().name()));
+    d->mText.append(u"<span style=\"background-color:%1;\">"_s.arg(cssColor(brush.color())));
 }
 
 void TextHTMLBuilder::endBackground()

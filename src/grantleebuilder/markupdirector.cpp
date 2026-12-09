@@ -713,7 +713,7 @@ QSet<int> MarkupDirector::getElementsToClose(const QTextBlock::iterator &it) con
         closedElements.insert(Emph);
     }
 
-    if (fontWeight != QFont::Bold && (d->m_openElements.contains(Strong) || d->m_elementsToOpen.contains(Strong))) {
+    if (fontWeight < QFont::DemiBold && (d->m_openElements.contains(Strong) || d->m_elementsToOpen.contains(Strong))) {
         closedElements.insert(Strong);
     }
 

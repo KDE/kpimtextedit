@@ -1860,4 +1860,75 @@ void TextHTMLBuilderTest::testFontSpanReopenedAfterInterruption()
     QVERIFY2(result.contains(expectedDeclaration), qPrintable(result));
 }
 
+// Strong is opened for any weight from DemiBold up, it has to be closed with the same threshold:
+// a heavier weight than Bold must not close the element it has just opened.
+void TextHTMLBuilderTest::testHeavyFontWeightKeepsStrongOpen_data()
+{
+    QTest::addColumn<int>("weight");
+
+    QTest::newRow("demibold") << static_cast<int>(QFont::DemiBold);
+    QTest::newRow("bold") << static_cast<int>(QFont::Bold);
+    QTest::newRow("extrabold") << static_cast<int>(QFont::ExtraBold);
+    QTest::newRow("black") << static_cast<int>(QFont::Black);
+}
+
+void TextHTMLBuilderTest::testHeavyFontWeightKeepsStrongOpen()
+{
+    QFETCH(int, weight);
+
+    QTextDocument doc;
+    QTextCursor cursor(&doc);
+    QTextCharFormat fmt;
+    fmt.setFontWeight(weight);
+    cursor.insertText(u"ab"_s, fmt);
+    fmt.setFontItalic(true);
+    cursor.insertText(u"cd"_s, fmt);
+
+    KPIMTextEdit::TextHTMLBuilder hb;
+    KPIMTextEdit::MarkupDirector md(&hb);
+    md.processDocument(&doc);
+    const QString result = hb.getResult();
+
+    QCOMPARE(result.count(u"<strong>"_s), 1);
+    QVERIFY2(result.contains(u"<strong>ab<em>cd</em></strong>"_s), qPrintable(result));
+}
+
+// Css has no #aarrggbb notation: a translucent text or background color is written as rgba(),
+// an opaque one keeps the hexadecimal form.
+void TextHTMLBuilderTest::testTranslucentSpanColor_data()
+{
+    QTest::addColumn<bool>("background");
+    QTest::addColumn<QColor>("color");
+    QTest::addColumn<QString>("expectedDeclaration");
+
+    QTest::newRow("foreground-opaque") << false << QColor(255, 0, 0) << u"<span style=\"color:#ff0000;\">a</span>"_s;
+    QTest::newRow("foreground-translucent") << false << QColor(255, 0, 0, 0) << u"<span style=\"color:rgba(255, 0, 0, 0);\">a</span>"_s;
+    QTest::newRow("background-opaque") << true << QColor(0, 0, 255) << u"<span style=\"background-color:#0000ff;\">a</span>"_s;
+    QTest::newRow("background-translucent") << true << QColor(0, 0, 255, 0) << u"<span style=\"background-color:rgba(0, 0, 255, 0);\">a</span>"_s;
+}
+
+void TextHTMLBuilderTest::testTranslucentSpanColor()
+{
+    QFETCH(bool, background);
+    QFETCH(QColor, color);
+    QFETCH(QString, expectedDeclaration);
+
+    QTextDocument doc;
+    QTextCursor cursor(&doc);
+    QTextCharFormat fmt;
+    if (background) {
+        fmt.setBackground(color);
+    } else {
+        fmt.setForeground(color);
+    }
+    cursor.insertText(u"a"_s, fmt);
+
+    KPIMTextEdit::TextHTMLBuilder hb;
+    KPIMTextEdit::MarkupDirector md(&hb);
+    md.processDocument(&doc);
+    const QString result = hb.getResult();
+
+    QVERIFY2(result.contains(expectedDeclaration), qPrintable(result));
+}
+
 #include "moc_texthtmlbuildertest.cpp"
