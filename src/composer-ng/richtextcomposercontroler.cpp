@@ -60,7 +60,6 @@ public:
     [[nodiscard]] QString addQuotesToText(const QString &inputText, const QString &defaultQuoteSign);
     void updateLink(const QString &linkUrl, const QString &linkText);
     QFont saveFont;
-    QColor mLinkColor;
     QTextCharFormat painterFormat;
     NestedListHelper *nestedListHelper = nullptr;
     RichTextComposer *richtextComposer = nullptr;

@@ -35,7 +35,6 @@ class MarkupDirectorPrivate
 
     QString m_openAnchorHref;
     QString m_anchorHrefToOpen;
-    QString m_openAnchorName;
 
     QBrush m_openForeground;
     QBrush m_foregroundToOpen;
