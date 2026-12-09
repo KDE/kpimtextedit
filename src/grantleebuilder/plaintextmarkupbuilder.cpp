@@ -101,7 +101,7 @@ QString PlainTextMarkupBuilderPrivate::getRomanString(int item)
                     numDigits = q;
                 }
 
-                romanNumeral.append(QStringView(romanSymbols).mid(startDigit, numDigits));
+                romanNumeral.append(romanSymbols.mid(startDigit, numDigits));
             }
         }
         result = std::move(romanNumeral);
