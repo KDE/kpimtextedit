@@ -144,7 +144,6 @@ target_link_libraries(
         Qt::Widgets
         KF6::SonnetUi
     PRIVATE
-        KF6::SonnetCore
         KF6::WidgetsAddons
         KF6::KIOWidgets
         KF6::XmlGui
