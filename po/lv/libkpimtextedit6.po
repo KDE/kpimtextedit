@@ -4,13 +4,14 @@
 # Viesturs Zariņš <viesturs.zarins@mii.lu.lv>, 2009.
 # Viesturs Zarins <viesturs.zarins@mii.lu.lv>, 2010.
 # SPDX-FileCopyrightText: 2024, 2025 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 19:05+0000\n"
-"PO-Revision-Date: 2025-01-04 15:21+0200\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-16 10:17+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -60,7 +61,7 @@ msgstr "Izlīdzināt &centrā"
 #, kde-format
 msgctxt "@label center justify"
 msgid "Center"
-msgstr "Centrēt"
+msgstr "Centrā"
 
 #: composer-ng/richtextcomposeractions.cpp:122
 #, kde-format
@@ -162,7 +163,7 @@ msgstr "Fonta &izmērs"
 #, kde-format
 msgctxt "@action"
 msgid "Insert Rule Line"
-msgstr "Ievietot lineāla līniju"
+msgstr "Ievietot horizontālu līniju"
 
 #: composer-ng/richtextcomposeractions.cpp:261
 #, kde-format
@@ -373,13 +374,13 @@ msgstr "Izvēles rūtiņa"
 #: composer-ng/richtextcomposercontroler.cpp:715
 #, kde-format
 msgid "Only local files are supported."
-msgstr "Atbalsta tikai lokālas datnes"
+msgstr "Atbalstītas tikai lokālas datnes."
 
 #: composer-ng/richtextcomposerimages.cpp:62
 #, kde-kuit-format
 msgctxt "@info"
 msgid "Unable to load image <filename>%1</filename>."
-msgstr "Neizdevās ielādēt attēlu „<filename>%1</filename>“."
+msgstr "Neizdevās ielādēt attēlu <filename>%1</filename>."
 
 #: composer-ng/richtextcomposerimages.cpp:219
 #, kde-format
@@ -412,7 +413,7 @@ msgstr "Palaižot ārējo redaktoru, programma saskārās ar kļūdu."
 #, kde-format
 msgctxt "@title:window"
 msgid "External Editor Closed"
-msgstr "Ārējais redaktors ir slēgts"
+msgstr "Ārējais redaktors ir aizvērts"
 
 #: composer-ng/richtextexternalcomposer.cpp:170
 #, kde-kuit-format
@@ -423,8 +424,8 @@ msgid ""
 "unsaved changes to be lost.</warning>"
 msgstr ""
 "Ārējais redaktors joprojām ir palaists.<nl/>Vai vēlaties redaktoru apturēt "
-"vai turpināt to darbināt?<nl/><warning>Redaktora apturēšanas rezultātā varat "
-"zaudēt visas nesaglabātās izmaiņas.</warning>"
+"vai turpināt to darbināt?<nl/><warning>Apturot redaktoru, visas nesaglabātās "
+"izmaiņas tiks zaudētas.</warning>"
 
 #: composer-ng/richtextexternalcomposer.cpp:174
 #, kde-format
@@ -501,7 +502,7 @@ msgstr "Paturēt sākotnējo izmēru"
 #, kde-format
 msgctxt "@option:check"
 msgid "Keep Image Ratio"
-msgstr "Paturēt attēla attiecības"
+msgstr "Paturēt attēla proporcijas"
 
 #: insertimagewidget.cpp:80 inserttablewidget.cpp:59
 #, kde-format
@@ -553,7 +554,7 @@ msgstr "Apmale:"
 #: inserttablewidget.cpp:52
 #, no-c-format, kde-format
 msgid "% of windows"
-msgstr "% no logiem"
+msgstr "% no loga"
 
 #: inserttablewidget.cpp:53
 #, kde-format
@@ -658,7 +659,7 @@ msgstr "Šūnas formāts"
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Vertical Alignment:"
-msgstr "Vertikālais līdzinājums"
+msgstr "Vertikālais līdzinājums:"
 
 #: tablecellformatdialog.cpp:38
 #, kde-format
@@ -724,7 +725,7 @@ msgstr "Pa labi"
 #: tableformatdialog.cpp:69
 #, kde-format
 msgid "Center"
-msgstr "Centrēt"
+msgstr "Centrā"
 
 #: tableformatdialog.cpp:70
 #, kde-format
