@@ -60,7 +60,11 @@ QString htmlBackground(const QTextFormat &format)
     if (background.style() == Qt::NoBrush || !background.color().isValid()) {
         return {};
     }
-    return u" bgcolor=\"%1\""_s.arg(background.color().name());
+    const QColor backColor = background.color();
+    if (backColor.alpha() == 0) {
+        return {};
+    }
+    return u" bgcolor=\"%1\""_s.arg(backColor.name());
 }
 
 // A css length other than zero is only honoured when it carries a unit, so "margin-top:12"
