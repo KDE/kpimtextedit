@@ -20,4 +20,5 @@ Dependencies:
 Options:
    cmake-options: '-DWARNINGS_AS_ERRORS=ON'
    enable-lsan: True
+   enable-ubsan: true
    run-installed-library-check-on: ['@all']
